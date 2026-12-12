@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户测试用例 · 数据逻辑验证</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E4A46'/%3E%3Cpath d='M8 12h16M8 20h10' stroke='%23F3F2EE' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='20' r='3' fill='%23A9352A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3F2EE;--paper-2:#EAE8E2;--white:#fff;
+  --ink:#16181A;--ink-2:#464B4F;--ink-3:#7C8288;
+  --green:#1E4A46;--green-2:#2E6B64;--green-w:#DCE6E2;
+  --red:#A9352A;--red-w:#F2E1DE;
+  --line:#D5D1C7;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --serif:Georgia,"Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+
+/* 顶栏 */
+.top{padding:40px 0 28px;border-bottom:2px solid var(--ink)}
+.top .k{font-size:12.5px;letter-spacing:.16em;color:var(--ink-3);margin:0 0 14px}
+.top h1{font-size:clamp(25px,4.6vw,38px);line-height:1.2;margin:0 0 12px;font-weight:700}
+.top p{font-size:15px;color:var(--ink-2);margin:0;max-width:44em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-size:12.5px;padding:4px 10px;background:var(--paper-2);color:var(--ink-2)}
+
+/* 进度 */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:11px 0}
+.bar-in{max-width:900px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:12px}
+.track{flex:1;height:6px;background:var(--paper-2);overflow:hidden}
+.fill{height:100%;width:0;background:var(--green);transition:width .3s}
+.pct{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:66px;text-align:right}
+
+/* 前置 */
+.pre{padding:32px 0;border-bottom:1px solid var(--line)}
+.pre h2{font-size:17px;margin:0 0 12px}
+.pre ol{margin:0;padding-left:20px;font-size:15px;color:var(--ink-2)}
+.pre li{margin-bottom:6px}
+.url{display:inline-block;background:var(--ink);color:#fff;padding:3px 9px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+
+/* 用例 */
+.case{padding:26px 0;border-bottom:1px solid var(--line)}
+.case:last-of-type{border-bottom:none}
+.case-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:4px}
+.case-id{font-family:var(--serif);font-size:14px;color:var(--green);border-bottom:2px solid var(--green);padding-bottom:1px;flex:none;margin-top:4px}
+.case h3{font-size:18px;margin:0;line-height:1.4;font-weight:700}
+.case-key{border-left:none;background:var(--red-w);border:1px solid #E2C6C1}
+
+.steps{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:28px;margin-bottom:9px;font-size:15px;color:var(--ink-2)}
+.steps li:before{
+  content:counter(s);position:absolute;left:0;top:2px;
+  width:19px;height:19px;line-height:19px;text-align:center;
+  font-size:11.5px;background:var(--ink);color:#fff;border-radius:50%;
+}
+.steps b{color:var(--ink);font-weight:700}
+.steps code{background:var(--paper-2);padding:1px 5px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
+
+.expect{margin-top:14px;background:var(--white);border:1px solid var(--line);padding:14px 16px}
+.expect .lbl{font-size:12px;letter-spacing:.12em;color:var(--ink-3);margin:0 0 8px}
+.expect p{margin:0 0 8px;font-size:14.5px;color:var(--ink-2)}
+.expect p:last-child{margin-bottom:0}
+.expect .pass{color:var(--green);font-weight:700}
+
+/* 勾选 */
+.check{
+  display:flex;gap:11px;align-items:flex-start;margin-top:14px;
+  cursor:pointer;padding:12px 14px;border:1px solid var(--line);background:var(--white);
+  transition:background .2s,border-color .2s;min-height:44px;
+}
+.check:hover{background:#FAF9F5}
+.check input{width:19px;height:19px;margin:3px 0 0;flex:none;accent-color:#1E4A46}
+.check .txt{font-size:14.5px;color:var(--ink-2)}
+.check .txt b{color:var(--ink)}
+.check.done{background:var(--green-w);border-color:var(--green)}
+.check.done .txt{color:var(--green)}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0 0;background:var(--white)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px;font-size:14px;text-align:left;vertical-align:middle}
+.tbl th{font-size:12.5px;letter-spacing:.08em;color:var(--ink-3);font-weight:400;background:var(--paper-2)}
+.c-n{width:18%}.c-a{width:34%}.c-b{width:48%}
+.tbl input{
+  width:100%;border:none;border-bottom:1px dashed var(--ink-3);background:transparent;
+  font-family:inherit;font-size:15px;padding:5px 2px;min-height:34px;color:var(--green);font-weight:700;
+}
+.tbl input:focus{outline:2px solid var(--green);outline-offset:1px;background:#F7F9F8}
+.tbl td.cap{color:var(--green);font-weight:700;font-size:14.5px}
+
+/* 总结 */
+.sum{padding:34px 0;border-top:2px solid var(--ink)}
+.sum h2{font-size:19px;margin:0 0 16px}
+.rules{background:var(--white);border:1px solid var(--line);padding:0}
+.rule{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14.5px;align-items:flex-start}
+.rule:last-child{border-bottom:none}
+.rule .n{font-family:var(--serif);color:var(--green);flex:none;font-weight:700}
+.rule .body{color:var(--ink-2);min-width:0}
+.rule .body b{color:var(--ink)}
+.rule .verdict{margin-left:auto;font-size:12.5px;padding:2px 8px;background:var(--paper-2);color:var(--ink-3);flex:none;white-space:nowrap}
+
+.why{margin-top:22px;font-size:15px;color:var(--ink-2);background:var(--green-w);padding:16px 18px;border:1px solid var(--green)}
+.why b{color:var(--green)}
+
+/* 反馈 */
+.fb{padding:30px 0 60px}
+.fb h2{font-size:17px;margin:0 0 12px}
+.fb textarea{
+  width:100%;min-height:110px;border:1px solid var(--line);background:var(--white);
+  font-family:inherit;font-size:16px;padding:11px;color:var(--ink);resize:vertical;
+}
+.fb textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.ops{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.btn{
+  font-family:inherit;font-size:14.5px;padding:11px 18px;min-height:44px;
+  background:var(--green);color:#fff;border:1px solid var(--green);cursor:pointer;
+}
+.btn:hover{background:var(--green-2)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn.ghost:hover{background:var(--paper-2)}
+
+@media print{
+  .bar,.ops,.check input{display:none}
+  body{background:#fff;font-size:12pt}
+  .case{break-inside:avoid}
+  .check{border-color:#bbb}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <p class="k">引据工作台 · 用户测试用例</p>
+    <h1>数据逻辑验证 · 照着做一遍</h1>
+    <p>这份用例要验证的不是"功能有没有"，而是<b>系统的判断到底是怎么来的</b>。核心只有一句：置信度是数证据数出来的，不是模型评的。八条走完，你已经亲手证明过这件事。</p>
+    <div class="meta">
+      <span>预计 25–35 分钟</span>
+      <span>8 条用例</span>
+      <span>需要一个空项目</span>
+      <span>会写数据，建议用测试实例</span>
+    </div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0 / 8</div>
+  </div>
+</div>
+
+<div class="pre">
+  <div class="wrap">
+    <h2>开工前</h2>
+    <ol>
+      <li>浏览器打开 <span class="url">http://192.168.101.96:8090</span></li>
+      <li>确认用的是<b>测试实例</b>（不是客户的正式库）。这份用例会建项目、写证据。</li>
+      <li>全程<b>不要刷新页面</b>。串联关系靠会话状态，刷新后要重新点进去。</li>
+      <li>遇到不对，先在下面第 8 条记一笔，不要边测边改。</li>
+    </ol>
+  </div>
+</div>
+
+<!-- TC-01 -->
+<div class="wrap">
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-01</span><h3>建一个项目，看它把「决策问题」要成什么样</h3></div>
+  <ol class="steps">
+    <li>点左侧导航 <b>「项目」</b></li>
+    <li>点右上 <b>「＋ 新建项目」</b></li>
+    <li>项目名称填：<code>【测试】口服 GLP-1 减重赛道</code></li>
+    <li>决策问题填：<code>口服 GLP-1 减重药在国内是否已进入患者实际可及阶段？</code></li>
+    <li>点 <b>「创建」</b></li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>直接进入项目空间，停在 <b>「简报」</b> 标签页，屏幕上显示 <b>「还没有决策备忘录」</b>，并有一个 <b>「生成第一期简报」</b> 按钮。</p>
+    <p class="pass">判据：停下来读一遍那个输入框的提示语——「写一句可判真假的话」。这就是整套系统的门槛：说不清怎么算假的问题，系统不接。</p>
+  </div>
+  <label class="check" data-i="1"><input type="checkbox"><span class="txt"><b>TC-01 通过</b>：项目建成，落在简报空态，看到「生成第一期简报」</span></label>
+</section>
+
+<!-- TC-02 -->
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-02</span><h3>先进工作台，让证据进来</h3></div>
+  <ol class="steps">
+    <li>在项目空间顶部点 <b>「进入工作台 →」</b></li>
+    <li>右上角找到 <b>「外部检索」</b>，点开</li>
+    <li>检索词填：<code>oral GLP-1 semaglutide obesity</code></li>
+    <li>勾选来源里的 <b>PubMed</b> 与 <b>ClinicalTrials</b>，执行检索</li>
+    <li>入库后，切到 <b>「清单」</b> 标签，数一下一共有几条证据</li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>弹出一条提示，说明外部检索入库了 N 条；「清单」里出现带编号的条目，每条都能点开看到出处链接和摘录原文。</p>
+    <p class="pass">判据：随便点开一条，链接必须能回到真实来源（PubMed 页面或试验登记页）。<b>点不回去的，就不是证据</b>——这是它和"问大模型"的分界线。</p>
+    <p>如果检索命中 0 条：改用 <b>「＋ 添加」</b> 手动加 2 条，并把出处链接填进去。用例照样能往下走，只是少验一次自动检索。</p>
+  </div>
+  <label class="check" data-i="2"><input type="checkbox"><span class="txt"><b>TC-02 通过</b>：证据池里至少有 2 条证据，每条都能点回原文</span></label>
+</section>
+
+<!-- TC-03 -->
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-03</span><h3>生成简报，看它自动拆出了什么</h3></div>
+  <ol class="steps">
+    <li>回项目空间，点 <b>「简报」</b> 标签</li>
+    <li>点 <b>「生成第一期简报」</b></li>
+    <li>往下滚到第 <b>02</b> 节，标题是 <b>「关键命题链」</b></li>
+    <li>逐条读命题卡，注意每张卡右下角的 <b>「可证伪条件：」</b></li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>系统按报告分节自动拆出若干条命题（P1、P2…），每张卡带一个虚线 <b>「草案」</b> 徽标，说明这是可以改、可以删的初稿。</p>
+    <p>每张卡固定三段：<b>支撑</b>（挂了哪几条证据）、<b>反证</b>（没检出就写「未检出」）、<b>空格</b>（六个维度里有几个还没填）。</p>
+    <p class="pass">判据：每张卡都必须有「可证伪条件」。<b>写不出"什么情况下这条算假"的卡，就是不合格的命题。</b></p>
+  </div>
+  <label class="check" data-i="3"><input type="checkbox"><span class="txt"><b>TC-03 通过</b>：看到命题卡，每张都有可证伪条件与六维空格</span></label>
+</section>
+
+<!-- TC-04 -->
+<section class="case case-key">
+  <div class="case-head"><span class="case-id">TC-04</span><h3>数一遍：置信度对得上证据条数吗</h3></div>
+  <p style="font-size:15px;color:var(--ink-2);margin:12px 0 0">这是整份用例里最要紧的一条。系统里置信度的规则是硬的：</p>
+  <table class="tbl">
+    <colgroup><col class="c-n"><col class="c-a"><col class="c-b"></colgroup>
+    <tr><th>支撑证据条数</th><th>置信度上限</th><th>你实际看到的（填进去）</th></tr>
+    <tr><td class="cap">0 条</td><td>C</td><td><input id="r0" placeholder="如 C"></td></tr>
+    <tr><td class="cap">1 条</td><td>B</td><td><input id="r1" placeholder="如 B"></td></tr>
+    <tr><td class="cap">2 条</td><td>B+</td><td><input id="r2" placeholder="如 B+"></td></tr>
+    <tr><td class="cap">3 条以上</td><td>沿用整体档位</td><td><input id="r3" placeholder="如 A-"></td></tr>
+  </table>
+  <ol class="steps" style="margin-top:16px">
+    <li>挑一张命题卡，点它右边小字 <b>「支撑」</b> 后面挂着的证据角标，数清有几条</li>
+    <li>看这张卡右上角的置信度徽标（A / B / C 那一格）</li>
+    <li>对照上表，填进右边空栏</li>
+    <li>换 2–3 张其它命题卡，重复一次</li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p class="pass">判据：每一张卡，置信度都<b>不超过</b>它证据条数对应的上限。挂 1 条的卡，不可能出现 A-。</p>
+    <p>如果看到「只挂 1 条证据却显示 A-」——这条算<b>不通过</b>，记进第 8 条。这正是封顶规则要防的矛盾。</p>
+  </div>
+  <label class="check" data-i="4"><input type="checkbox"><span class="txt"><b>TC-04 通过</b>：抽查 2–3 张卡，置信度全部不超过对应上限</span></label>
+</section>
+
+<!-- TC-05 -->
+<section class="case case-key">
+  <div class="case-head"><span class="case-id">TC-05</span><h3>删一条证据，看置信度会不会跟着掉</h3></div>
+  <p style="font-size:15px;color:var(--ink-2);margin:12px 0 0">如果置信度是模型"感觉"出来的，删掉证据它不会变。如果它是数出来的，一定掉。<b>这一条是全场最硬的证明。</b></p>
+  <ol class="steps">
+    <li>回到 TC-04 那张卡，记下它现在的置信度（<b>先写下来</b>）</li>
+    <li>点支撑证据角标后面的小 <b>×</b>，摘掉一条</li>
+    <li>看这张卡的置信度徽标是否立刻变化</li>
+    <li>再把这条证据重新点 <b>「挂证据」</b> 挂回去，看是否恢复</li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>摘掉一条后置信度下降一档（例如 B → C，或 B+ → B）；挂回去后回升。</p>
+    <p class="pass">判据：<b>必须变。</b>纹丝不动就说明置信度是预生成时写死的，不是实时算的。</p>
+  </div>
+  <label class="check" data-i="5"><input type="checkbox"><span class="txt"><b>TC-05 通过</b>：摘掉证据置信度下降，挂回后恢复</span></label>
+</section>
+
+<!-- TC-06 -->
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-06</span><h3>点一个空格，把它变成一条缺口</h3></div>
+  <ol class="steps">
+    <li>找一张卡，看 <b>「空格」</b> 那一行——应该有红色的维度名（如「安全性」「商业」）</li>
+    <li>点其中一个红格子</li>
+    <li>弹窗里填：缺什么 = <code>缺国内医保准入与定价证据</code>，优先级选高</li>
+    <li>提交</li>
+    <li>往下滚到第 <b>03</b> 节 <b>「证据缺口」</b></li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>03 节多出一条缺口，旁边标着它影响了哪张命题的哪个维度（例如「影响 P2 / 商业」）。</p>
+    <p class="pass">判据：缺口不是自己冒出来的，是<b>从一个具体的空格点出来的</b>。所以每条缺口都能回答"缺的是哪一格"。</p>
+  </div>
+  <label class="check" data-i="6"><input type="checkbox"><span class="txt"><b>TC-06 通过</b>：03 节出现新缺口，并标明所属命题与维度</span></label>
+</section>
+
+<!-- TC-07 -->
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-07</span><h3>去补证，补完那格是否真的点亮</h3></div>
+  <ol class="steps">
+    <li>在这条缺口上点 <b>「去补证」</b></li>
+    <li>确认检索框里<b>已经预填好</b>建议检索词（不用你手打）</li>
+    <li>执行检索，入库</li>
+    <li>回到这条缺口，点 <b>「标已补」</b></li>
+    <li>回头看那张命题卡的 <b>「空格」</b> 行</li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">预期看到</p>
+    <p>缺口状态变成 <b>「已补」</b>；同一时刻，命题卡上那个维度从红色空格变成已覆盖，「空格」行的红格子少一个，并出现「已覆盖 商业」这样的字样。</p>
+    <p class="pass">判据：<b>缺口关了，格子就必须亮。</b>两者不同步，说明缺口和命题是两套数据在跑。</p>
+    <p>如果「去补证」进去检索词是空的：记进第 8 条。这一步的价值就在于"系统告诉你该查什么"，让你自己再想一遍就没意义了。</p>
+  </div>
+  <label class="check" data-i="7"><input type="checkbox"><span class="txt"><b>TC-07 通过</b>：标已补后，对应维度由空变覆盖</span></label>
+</section>
+
+<!-- TC-08 -->
+<section class="case">
+  <div class="case-head"><span class="case-id">TC-08</span><h3>记下所有不通过</h3></div>
+  <ol class="steps">
+    <li>回到前面，把所有打了「不通过」的地方列出来</li>
+    <li>每条写清楚三样：<b>哪一步</b>、<b>你看到什么</b>、<b>按规则应该是什么</b></li>
+    <li>附一张截图。最好带上那组数字（证据条数 + 置信度）</li>
+  </ol>
+  <div class="expect">
+    <p class="lbl">值得单独盯的两个高频问题</p>
+    <p>① 置信度与证据条数对不上（比如 1 条证据给 A-）。<br>② 点了「标已补」，但命题卡的红格子没变。</p>
+    <p class="pass">判据：这两条任一出现，就不算通过。它们动的是系统的立论根基，不是视觉问题。</p>
+  </div>
+  <label class="check" data-i="8"><input type="checkbox"><span class="txt"><b>TC-08 完成</b>：异常已逐条记录，带截图与数字</span></label>
+</section>
+</div>
+
+<!-- 总结 -->
+<div class="wrap">
+<section class="sum">
+  <h2>八条全过，等于证明了什么</h2>
+  <div class="rules">
+    <div class="rule"><span class="n">01</span><span class="body">项目不是一个文件夹，是<b>一个待做的决定</b>。它逼你先写下决策问题。</span><span class="verdict">TC-01</span></div>
+    <div class="rule"><span class="n">02</span><span class="body">证据必须有出处。<b>点不回原文的说法进不了池子</b>，只能留在对话里。</span><span class="verdict">TC-02</span></div>
+    <div class="rule"><span class="n">03</span><span class="body">判断从命题来，<b>不从证据标题来</b>。每条命题都能被证伪。</span><span class="verdict">TC-03</span></div>
+    <div class="rule"><span class="n">04</span><span class="body">置信度受证据条数封顶。<b>0 条最多 C，1 条最多 B，2 条最多 B+</b>。</span><span class="verdict">TC-04</span></div>
+    <div class="rule"><span class="n">05</span><span class="body">它是<b>实时算出来的</b>，不是生成时写死的。删证据就降档。</span><span class="verdict">TC-05</span></div>
+    <div class="rule"><span class="n">06</span><span class="body">缺口来自具体的空格，所以每条缺口都答得出<b>缺的是哪一格</b>。</span><span class="verdict">TC-06</span></div>
+    <div class="rule"><span class="n">07</span><span class="body">缺口补上，命题那格<b>当场点亮</b>。发现缺口和补上是同一条链。</span><span class="verdict">TC-07</span></div>
+  </div>
+
+  <div class="why">
+    <b>一句话总结</b>：这套系统不生产结论，它让结论可以被查、被数、被争辩。你去开会时带的是"两条独立证据支持，商业维度还空着，所以我建议先压价再谈"，而不是"AI 说可信度 92%"。
+  </div>
+</section>
+
+<section class="fb">
+  <h2>测试记录（可写在这里，也可以复制出去）</h2>
+  <textarea id="note" placeholder="例：TC-04 不通过。P3 只挂 1 条支撑证据，置信度显示 A-，按规则应封顶 B。截图见 xxx。&#10;例：TC-07 不通过。点「去补证」后检索框是空的，没有预填建议检索词。"></textarea>
+  <div class="ops">
+    <button class="btn" id="btnCopy">复制记录</button>
+    <button class="btn ghost" id="btnPrint">打印 / 存 PDF</button>
+    <button class="btn ghost" id="btnClear">清空全部勾选</button>
+  </div>
+</section>
+</div>
+
+<script>
+var TOTAL = 8;
+var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+
+function sync(){
+  var done = 0;
+  boxes.forEach(function(b){
+    var wrap = b.closest('.check');
+    if(b.checked){ done++; wrap.classList.add('done'); }
+    else { wrap.classList.remove('done'); }
+  });
+  document.getElementById('fill').style.width = (done / TOTAL * 100) + '%';
+  document.getElementById('pct').textContent = done + ' / ' + TOTAL;
+}
+
+boxes.forEach(function(b){ b.addEventListener('change', sync); });
+sync();
+
+document.getElementById('btnCopy').addEventListener('click', function(){
+  var t = document.getElementById('note');
+  var txt = t.value;
+  if(!txt.trim()){
+    t.focus();
+    t.placeholder = '还没有内容可复制。先把不通过的写在这里。';
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      var b = document.getElementById('btnCopy');
+      var old = b.textContent;
+      b.textContent = '已复制';
+      setTimeout(function(){ b.textContent = old; }, 1600);
+    });
+  } else {
+    t.select();
+  }
+});
+
+document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+
+document.getElementById('btnClear').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.checked = false; });
+  sync();
+});
+</script>
+</body>
+</html>

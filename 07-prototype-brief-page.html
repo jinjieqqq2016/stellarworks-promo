@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>决策简报 · 口服 GLP-1R 小分子</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2B25'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23FBF8F1' font-family='serif'%3E%E5%BC%95%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== 设计 token：与引据既有纸感、朱砂、墨色语汇对齐 ===== */
+:root{
+  --paper:#EFE9DE;
+  --sheet:#FBF8F1;
+  --sheet-2:#F6F1E8;
+  --ink:#211D18;
+  --muted:#6F665A;
+  --faint:#928878;
+  --line:#D8CFC0;
+  --line-2:#C6BAA8;
+  --verm:#9E2B25;
+  --verm-wash:#F1E3DF;
+  --ochre:#A8762A;
+  --ochre-wash:#F5EBD9;
+  --jade:#2F6B4F;
+  --jade-wash:#E5EEE8;
+  --slate:#4E5A63;
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --shadow:0 18px 50px rgba(33,29,24,.13);
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--paper);font-size:14px;line-height:1.65}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
+::selection{background:rgba(158,43,37,.16)}
+.demo-banner{background:#2E2A24;color:#F8F1E5;font-size:11px;letter-spacing:.08em;text-align:center;padding:6px 12px}
+.demo-banner b{color:#F0C98B;font-weight:600}
+
+/* ===== 应用壳 ===== */
+.appbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(251,248,241,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:8px;flex:none}
+.seal{width:34px;height:34px;border:1px solid var(--verm);color:var(--verm);display:grid;place-items:center;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.05;letter-spacing:.02em;background:rgba(158,43,37,.04);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4px rgba(158,43,37,.55)}
+.brand-sub{font-family:var(--serif);font-size:11px;color:var(--muted);letter-spacing:.08em;display:none}
+.crumbs{flex:1;min-width:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs b{color:var(--ink);font-weight:600}
+.crumbs span{margin:0 6px;color:var(--line-2)}
+.appbar .btn{flex:none}
+
+/* ===== 通用按钮 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 11px;border:1px solid var(--line-2);border-radius:3px;background:var(--sheet);color:var(--ink);font-size:11.5px;line-height:1.2;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--sheet-2);border-color:var(--faint)}
+.btn.primary{background:var(--verm);border-color:var(--verm);color:#FFF9F0}
+.btn.primary:hover{background:#87231E;border-color:#87231E}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--muted);padding-left:6px;padding-right:6px}
+.btn.quiet:hover{background:var(--sheet-2);color:var(--ink)}
+.btn.tiny{min-height:28px;padding:4px 8px;font-size:10.5px}
+.btn.done{background:var(--jade-wash);border-color:rgba(47,107,79,.35);color:var(--jade)}
+
+/* ===== 页面骨架 ===== */
+.page-shell{max-width:1360px;margin:0 auto;padding:12px 12px 64px}
+.memo-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 2px 10px}
+.memo-id{font-size:10.5px;letter-spacing:.14em;color:var(--muted);padding-top:7px}
+.memo-id b{color:var(--verm);font-weight:700;letter-spacing:.06em}
+.memo-id .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--line-2);margin:0 7px;vertical-align:2px}
+.toolbar-actions{display:flex;gap:6px;flex-wrap:wrap}
+.change-strip{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:9px 11px;background:var(--ochre-wash);border-left:3px solid var(--ochre);font-size:11.5px;line-height:1.65;color:#5C492C}
+.change-strip .change-mark{flex:none;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--ochre);padding-top:1px}
+.change-strip button{border:0;background:transparent;color:var(--verm);font-size:11.5px;text-decoration:underline;text-underline-offset:2px;padding:0;margin-left:2px}
+
+/* ===== tab ===== */
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-bottom:2px solid transparent;background:transparent;padding:10px 0 9px;color:var(--muted);font-size:12px;letter-spacing:.02em}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--verm)}
+.tab .count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:999px;background:var(--sheet-2);border:1px solid var(--line);font-size:9.5px;color:var(--muted);vertical-align:1px}
+.view{display:none}
+.view.on{display:block}
+
+/* ===== 简报网格 ===== */
+.memo-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.memo{position:relative;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px 20px 28px;min-width:0}
+.memo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--verm);opacity:.55}
+.memo-head{position:relative;border-bottom:1px solid var(--ink);padding-bottom:18px}
+.doc-kicker{font-size:10.5px;letter-spacing:.15em;color:var(--verm);font-weight:600}
+h1{font-family:var(--serif);font-size:28px;line-height:1.38;letter-spacing:.01em;margin:10px 0 12px;font-weight:700;max-width:16em}
+.deck{font-size:13px;line-height:1.85;color:var(--muted);margin:0;max-width:780px}
+.doc-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:15px;font-size:10.5px;color:var(--muted)}
+.doc-meta b{color:var(--ink);font-weight:600}
+.doc-meta .conf{color:var(--verm);font-weight:700}
+.stamp{display:none;position:absolute;right:0;top:0;border:1px solid rgba(158,43,37,.45);color:var(--verm);font-family:var(--serif);font-size:10px;letter-spacing:.14em;padding:4px 7px;transform:rotate(3deg);opacity:.8}
+
+/* ===== 章节 ===== */
+.section{display:grid;grid-template-columns:1fr;gap:7px;padding:22px 0;border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:0;padding-bottom:8px}
+.sec-no{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--verm);letter-spacing:.1em;padding-top:3px}
+.sec-body{min-width:0}
+.sec-body h2{font-family:var(--serif);font-size:19px;line-height:1.4;margin:0 0 11px;letter-spacing:.02em}
+.thesis{font-family:var(--serif);font-size:19px;line-height:1.9;margin:0;letter-spacing:.01em}
+.thesis mark{background:linear-gradient(transparent 62%,rgba(158,43,37,.13) 62%);color:inherit;padding:0 1px}
+.thesis-foot{display:flex;flex-direction:column;gap:7px;margin-top:14px;padding:11px 12px;background:var(--sheet-2);border-left:2px solid var(--line-2)}
+.thesis-foot .label{font-size:9.5px;letter-spacing:.12em;color:var(--faint)}
+.thesis-foot p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink)}
+.thesis-foot b{color:var(--verm);font-weight:600}
+
+/* ===== 关键判断 ===== */
+.judgments{list-style:none;margin:0;padding:0}
+.judgment{padding:15px 0;border-top:1px dashed var(--line)}
+.judgment:first-child{border-top:0;padding-top:0}
+.j-head{display:flex;align-items:flex-start;gap:8px}
+.j-no{flex:none;margin-top:3px;border:1px solid rgba(158,43,37,.35);color:var(--verm);font-size:9px;line-height:1;padding:4px 5px;letter-spacing:.06em}
+.j-head h3{flex:1;min-width:0;margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.65;font-weight:600}
+.grade{flex:none;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:2px;font-family:var(--serif);font-size:11px;font-weight:700;border:1px solid var(--line-2);color:var(--muted);background:var(--sheet-2)}
+.grade.a{color:#FFF9F0;background:var(--jade);border-color:var(--jade)}
+.grade.b{color:#FFF9F0;background:var(--verm);border-color:var(--verm)}
+.grade.c{color:#5C492C;background:var(--ochre-wash);border-color:rgba(168,118,42,.4)}
+.j-body{margin:8px 0 0 32px;font-size:12.5px;line-height:1.82;color:var(--muted)}
+.j-body strong{color:var(--ink);font-weight:600}
+.j-foot{display:grid;grid-template-columns:1fr;gap:5px;margin:9px 0 0 32px;font-size:10.5px;line-height:1.65;color:var(--muted)}
+.j-foot div{min-width:0}
+.j-foot b{display:inline-block;min-width:54px;color:var(--faint);font-weight:600;letter-spacing:.02em}
+sup.cite{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;margin:0 1px;border-radius:999px;background:var(--verm-wash);color:var(--verm);font-family:var(--sans);font-size:9px;line-height:1;vertical-align:1px;font-weight:600}
+
+/* ===== 证据缺口 ===== */
+.gap-list{display:flex;flex-direction:column}
+.gap{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0;border-top:1px dashed var(--line)}
+.gap:first-child{border-top:0;padding-top:0}
+.gap-top{display:flex;align-items:flex-start;gap:8px}
+.sev{flex:none;font-size:9px;line-height:1;padding:4px 5px;border-radius:2px;letter-spacing:.05em;font-weight:600}
+.sev.high{color:#FFF9F0;background:var(--verm)}
+.sev.mid{color:#5C492C;background:var(--ochre-wash);border:1px solid rgba(168,118,42,.35)}
+.sev.low{color:var(--slate);background:#EDF0F2;border:1px solid #D2D9DE}
+.gap-top h3{margin:0;flex:1;font-size:12.5px;line-height:1.6;font-weight:600}
+.gap-detail{font-size:11px;line-height:1.7;color:var(--muted);margin-left:44px}
+.gap-detail b{color:var(--faint);font-weight:600}
+.gap-action{margin-left:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+.gap-action .btn{min-height:26px;padding:3px 7px;font-size:10px}
+
+/* ===== 行动 ===== */
+.action-list{display:flex;flex-direction:column}
+.action{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-top:1px dashed var(--line)}
+.action:first-child{border-top:0;padding-top:0}
+.action-check{flex:none;width:16px;height:16px;margin-top:2px;border:1px solid var(--line-2);border-radius:50%;background:var(--sheet);padding:0;display:grid;place-items:center}
+.action-check:hover{border-color:var(--jade)}
+.action.done .action-check{background:var(--jade);border-color:var(--jade)}
+.action.done .action-check::after{content:"";width:5px;height:8px;border-right:1.5px solid #FFF9F0;border-bottom:1.5px solid #FFF9F0;transform:rotate(42deg) translate(-1px,-1px)}
+.action.done .action-title{text-decoration:line-through;color:var(--faint)}
+.action-body{flex:1;min-width:0}
+.action-title{font-size:12.5px;line-height:1.65;font-weight:600}
+.action-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:10px;color:var(--muted)}
+.action-meta b{color:var(--faint);font-weight:600}
+
+/* ===== 关键证据 ===== */
+.ev-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ev-item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;color:inherit}
+.ev-item:hover{background:linear-gradient(90deg,var(--verm-wash),transparent 76%)}
+.ev-num{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--verm-wash);color:var(--verm);font-size:10px;font-weight:700;margin-top:1px}
+.ev-main{min-width:0}
+.ev-title{display:block;font-size:11.5px;line-height:1.55;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-meta{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:2px;font-size:9.5px;color:var(--muted)}
+.ev-meta b{color:var(--faint);font-weight:600}
+.ev-kind{flex:none;font-size:9px;line-height:1.4;padding:2px 5px;border:1px solid var(--line);border-radius:2px;color:var(--muted);background:var(--sheet-2);margin-top:1px}
+.ev-more{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ev-more .note{font-size:10px;color:var(--faint)}
+.muted{color:var(--faint)}
+.memo-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:9.5px;line-height:1.6;color:var(--faint)}
+
+/* ===== 右侧栏 ===== */
+.rail{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rail-block{background:var(--sheet);border:1px solid var(--line);padding:14px}
+.rail-label{font-size:9.5px;letter-spacing:.13em;color:var(--faint);margin:0 0 9px}
+.grade-wrap{display:flex;align-items:flex-end;gap:10px}
+.grade-big{font-family:var(--serif);font-size:48px;line-height:.95;color:var(--verm);font-weight:700;letter-spacing:-.02em}
+.grade-copy{padding-bottom:4px}
+.grade-copy strong{display:block;font-size:12px;line-height:1.4}
+.grade-copy span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.grade-note{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.bar-row{display:grid;grid-template-columns:58px minmax(0,1fr) 28px;gap:7px;align-items:center;font-size:9.5px;color:var(--muted)}
+.bar-track{height:5px;background:var(--line);overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--verm);opacity:.72}
+.bar-fill.jade{background:var(--jade)}
+.bar-fill.ochre{background:var(--ochre)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;align-items:center;min-height:20px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--sheet-2);font-size:9.5px;line-height:1.5;color:var(--muted)}
+.chip.miss{border-style:dashed;color:var(--verm);background:var(--verm-wash)}
+.rail-kv{display:flex;flex-direction:column;gap:6px;font-size:10.5px;line-height:1.6}
+.rail-kv div{display:flex;justify-content:space-between;gap:10px}
+.rail-kv span{color:var(--faint);flex:none}
+.rail-kv b{font-weight:600;text-align:right;color:var(--ink)}
+.rail-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rail-actions .btn{width:100%}
+.scope-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.scope-list li{display:flex;gap:6px}
+.scope-list li::before{content:"";flex:none;width:4px;height:4px;margin-top:7px;border-radius:50%;background:var(--line-2)}
+
+/* ===== 证据附录 ===== */
+.panel{background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px 20px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.panel-head h2{font-family:var(--serif);font-size:24px;margin:0;line-height:1.35}
+.panel-head p{margin:5px 0 0;font-size:11px;color:var(--muted)}
+.panel-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--sheet-2);padding:0 8px;height:34px;min-width:210px}
+.search input{border:0;background:transparent;outline:0;font-size:11.5px;color:var(--ink);width:100%;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.table-scroll{overflow-x:auto;margin-top:12px}
+.ev-table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;font-size:11px}
+.ev-table th{text-align:left;font-size:9.5px;letter-spacing:.06em;color:var(--faint);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line-2);background:var(--sheet-2)}
+.ev-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.ev-table tr:hover td{background:#FAF5EB}
+.ev-table .num{color:var(--verm);font-weight:700}
+.ev-table .title{font-weight:600;color:var(--ink)}
+.ev-table .sub{display:block;margin-top:2px;color:var(--muted);font-size:9.5px}
+.ev-table .mini{font-size:9.5px;color:var(--muted)}
+.ev-table .link-btn{border:0;background:transparent;color:var(--verm);font-size:10px;padding:0;text-decoration:underline;text-underline-offset:2px}
+.empty{display:none;padding:24px 0;text-align:center;color:var(--muted);font-size:12px}
+
+/* ===== 版本差异 ===== */
+.diff-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.diff-col{border:1px solid var(--line);background:var(--sheet-2);padding:14px}
+.diff-col h3{font-family:var(--serif);font-size:15px;margin:0 0 4px}
+.diff-col .sub{font-size:10px;color:var(--muted);margin-bottom:10px}
+.diff-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.diff-list li{font-size:10.5px;line-height:1.65;color:var(--muted);padding-left:12px;position:relative}
+.diff-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--verm)}
+.diff-list b{color:var(--ink);font-weight:600}
+.diff-list .up{color:var(--jade);font-weight:600}
+.diff-list .keep{color:var(--faint);font-weight:600}
+
+/* ===== toast / modal ===== */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:#2E2A24;color:#FFF9F0;font-size:11.5px;line-height:1.5;padding:9px 13px;border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,24,20,.42);display:grid;place-items:center;padding:16px;z-index:70}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(520px,100%);max-height:86vh;overflow:auto;background:var(--sheet);border:1px solid var(--line-2);box-shadow:0 24px 70px rgba(0,0,0,.24);padding:18px}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.modal-head h3{font-family:var(--serif);font-size:18px;line-height:1.4;margin:0}
+.modal-close{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:0 2px}
+.modal p{font-size:11.5px;line-height:1.75;color:var(--muted);margin:0 0 10px}
+.modal label{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:10.5px;color:var(--muted)}
+.modal label b{color:var(--ink);font-weight:600}
+.modal input,.modal select{height:34px;border:1px solid var(--line-2);background:var(--sheet-2);padding:0 9px;font-size:11.5px;color:var(--ink)}
+.modal .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.modal .quote{border-left:2px solid var(--verm);background:var(--verm-wash);padding:10px 11px;font-family:var(--serif);font-size:12.5px;line-height:1.85;color:var(--ink);margin:10px 0}
+.modal .meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10px;color:var(--muted)}
+.modal .meta b{color:var(--faint);font-weight:600}
+
+/* ===== 桌面端 ===== */
+@media (min-width:760px){
+  .brand-sub{display:block}
+  .page-shell{padding:18px 22px 76px}
+  .memo-grid{grid-template-columns:minmax(0,1fr) 286px;gap:16px}
+  .rail{position:sticky;top:74px}
+  .memo{padding:34px 30px 34px}
+  h1{font-size:34px}
+  .stamp{display:block}
+}
+@media (min-width:1080px){
+  .page-shell{padding:24px 30px 90px}
+  .memo-grid{grid-template-columns:minmax(0,1fr) 310px;gap:20px}
+  .memo{padding:44px 46px 38px}
+  h1{font-size:42px}
+  .deck{font-size:13.5px}
+  .section{grid-template-columns:50px minmax(0,1fr);gap:0;padding:24px 0}
+  .sec-no{padding-top:5px}
+  .j-body,.j-foot{margin-left:36px}
+  .j-foot{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .gap{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .gap-top{grid-column:1 / -1}
+  .gap-detail,.gap-action{margin-left:0}
+  .diff-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .demo-banner,.appbar,.memo-toolbar,.change-strip,.tabs,.rail,.modal-backdrop,.toast,.no-print{display:none!important}
+  .page-shell{max-width:none;padding:0}
+  .memo-grid{display:block}
+  .memo,.panel{box-shadow:none;border:0;padding:0}
+  .memo::before{display:none}
+  .memo-head{border-bottom-color:#000}
+  .section,.judgment,.gap,.action,.ev-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner"><b>演示稿</b> · 数据为示例，不构成事实结论；用于确认字段、信息层级与交互</div>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="seal">引<br>据</span>
+    <span class="brand-sub">句句有出处</span>
+  </div>
+  <div class="crumbs"><b>GLP-1R 口服小分子 · 竞争情报</b><span>/</span>决策简报</div>
+  <button class="btn tiny quiet" data-action="back">返回项目</button>
+</header>
+
+<main class="page-shell">
+  <div class="memo-toolbar">
+    <div class="memo-id">决策简报<span class="dot"></span>内部审阅稿<span class="dot"></span><b>v0.8</b></div>
+    <div class="toolbar-actions">
+      <button class="btn" data-action="copy">复制摘要</button>
+      <button class="btn" data-action="word">导出 Word</button>
+      <button class="btn" data-action="print">打印 / PDF</button>
+      <button class="btn" data-action="share">分享</button>
+      <button class="btn primary" data-action="regen">重新生成</button>
+    </div>
+  </div>
+
+  <div class="change-strip">
+    <span class="change-mark">变更</span>
+    <span>较 v0.7 新增 2 条证据；J2 置信度由 B 上调至 B+；中国注册缺口仍未关闭。<button data-goto="versions">查看差异</button></span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="决策简报视图">
+    <button class="tab on" role="tab" aria-selected="true" data-tab="brief">简报正文</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="evidence">证据附录<span class="count">38</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="versions">版本差异<span class="count">2</span></button>
+  </div>
+
+  <!-- ===== 视图：简报正文 ===== -->
+  <section class="view on" id="view-brief" role="tabpanel" aria-label="简报正文">
+    <div class="memo-grid">
+      <article class="memo">
+        <header class="memo-head">
+          <div class="stamp">内部审阅</div>
+          <div class="doc-kicker">决策简报 · 竞争情报</div>
+          <h1>口服 GLP-1R 小分子：竞争焦点已从“能否口服”转向“减重非劣 + 耐受性”</h1>
+          <p class="deck">截至 2026-12-07，项目内 38 条证据支持一个中等偏强的判断：口服小分子已经跨过机制可行性，但真正决定竞争格局的是 III 期减重非劣、GI 耐受性与中国注册进度。</p>
+          <div class="doc-meta">
+            <span>证据 <b>38</b></span>
+            <span>关键判断 <b>4</b></span>
+            <span>证据缺口 <b>4</b></span>
+            <span>最新证据 <b>4 小时前</b></span>
+            <span class="conf">置信度 B+ · 中高</span>
+            <span>审阅 <b>未提交</b></span>
+          </div>
+        </header>
+
+        <section class="section" id="summary">
+          <div class="sec-no">01</div>
+          <div class="sec-body">
+            <h2>结论摘要</h2>
+            <p class="thesis">口服 GLP-1R 小分子已进入<mark>疗效与耐受性分化</mark>阶段。未来 6–12 个月，III 期减重读出、GI 不良事件管理和中国注册进度，是判断谁能从“me-too”变成“me-better”的三个关键变量。</p>
+            <div class="thesis-foot">
+              <span class="label">一句话给管理层</span>
+              <p>如果只看一件事：<b>盯住第一梯队 III 期减重非劣数据</b>，而不是再看新的口服机制故事。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="judgments">
+          <div class="sec-no">02</div>
+          <div class="sec-body">
+            <h2>关键判断</h2>
+            <ol class="judgments">
+              <li class="judgment">
+                <div class="j-head">
+                  <span class="j-no">J1</span>
+                  <h3>口服小分子已跨过机制可行性，竞争焦点转向减重幅度与给药便利性的平衡。</h3>
+                  <span class="grade b">B+</span>
+                </div>
+                <p class="j-body">机制验证不再是主要风险。真正需要证明的是：在可接受 GI 耐受性下，口服制剂能否给出接近注射剂的减重幅度，并把“不用打针”转化为依从性优势。<sup class="cite">1</sup><sup class="cite">4</sup></p>
+                <div class="j-foot">
+                  <div><b>反证 / 限制</b>II 期样本量有限，长期依从性证据不足。</div>
+                  <div><b>影响</b>立项叙事应从“口服”改为“非劣 + 依从性”。</div>
+                </div>
+              </li>
+              <li class="judgment">
+                <div class="j-head">
+                  <span class="j-no">J2</span>
+                  <h3>第一梯队 III 期读出是未来 6–12 个月最大变量；读出前不宜对格局下终局判断。</h3>
+                  <span class="grade b">B+</span>
+                </div>
+                <p class="j-body">登记信息显示关键 III 期研究仍在推进，主要完成时间集中在未来 6–12 个月。读出前，所有“谁将胜出”的判断都应保留折价。<sup class="cite">1</sup><sup class="cite">2</sup></p>
+                <div class="j-foot">
+                  <div><b>反证 / 限制</b>完成时间可能滑动；终点与人群差异会影响可比性。</div>
+                  <div><b>影响</b>BD 估值应保留读出折价，不提前线性外推。</div>
+                </div>
+              </li>
+              <li class="judgment">
+                <div class="j-head">
+                  <span class="j-no">J3</span>
+                  <h3>国内跟随者多在结构改良与复方，真正头对头证据仍薄。</h3>
+                  <span class="grade c">B</span>
+                </div>
+                <p class="j-body">公开源能看到的国内项目以 fast-follow 和剂型/复方差异为主，缺少与第一梯队头对头的疗效与安全性数据。中国登记与专利族未接入，当前判断只能算方向性。<sup class="cite">4</sup><sup class="cite">5</sup></p>
+                <div class="j-foot">
+                  <div><b>反证 / 限制</b>部分国内登记未进入公开源；专利族尚未接通。</div>
+                  <div><b>影响</b>中国竞争判断暂不宜用于正式立项结论。</div>
+                </div>
+              </li>
+              <li class="judgment">
+                <div class="j-head">
+                  <span class="j-no">J4</span>
+                  <h3>GI 不良事件是 class effect，但小分子肝毒性与 DDI 需单独评估。</h3>
+                  <span class="grade c">B</span>
+                </div>
+                <p class="j-body">恶心、呕吐、腹泻等 GI 事件在 GLP-1 类药物中具有共性，但小分子在肝毒性、药物相互作用和暴露量管理上仍需独立证据包。<sup class="cite">3</sup><sup class="cite">5</sup></p>
+                <div class="j-foot">
+                  <div><b>反证 / 限制</b>长期安全性数据不足，真实世界停药率缺失。</div>
+                  <div><b>影响</b>临床开发计划需前置肝安全与 DDI 包。</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section" id="gaps">
+          <div class="sec-no">03</div>
+          <div class="sec-body">
+            <h2>证据缺口</h2>
+            <div class="gap-list">
+              <div class="gap">
+                <div class="gap-top"><span class="sev high">高</span><h3>中国 CDE / NMPA 注册进度缺失</h3></div>
+                <div class="gap-detail"><b>为什么重要</b>无法判断国内跟随者的真实进度，也无法验证“me-too 还是 me-better”。</div>
+                <div class="gap-action">影响 J3<span class="muted">·</span><button class="btn tiny" data-gap="中国 CDE 登记">去补证</button></div>
+              </div>
+              <div class="gap">
+                <div class="gap-top"><span class="sev high">高</span><h3>缺 III 期头对头 / 非劣数据</h3></div>
+                <div class="gap-detail"><b>为什么重要</b>没有读出，就无法验证减重非劣与耐受性优势，格局判断只能停在假设层。</div>
+                <div class="gap-action">影响 J1 / J2<span class="muted">·</span><button class="btn tiny" data-gap="III 期头对头 非劣">设置监测</button></div>
+              </div>
+              <div class="gap">
+                <div class="gap-top"><span class="sev mid">中</span><h3>缺长期 CVOT / 真实世界停药率</h3></div>
+                <div class="gap-detail"><b>为什么重要</b>支付方会追问长期获益与依从性，只有减重数据不足以支撑定价。</div>
+                <div class="gap-action">影响 J4<span class="muted">·</span><button class="btn tiny" data-gap="CVOT 真实世界 停药率">去补证</button></div>
+              </div>
+              <div class="gap">
+                <div class="gap-top"><span class="sev mid">中</span><h3>专利族未接入</h3></div>
+                <div class="gap-detail"><b>为什么重要</b>无法判断 FTO、核心化合物专利到期与生命周期，影响 BD 与立项估值。</div>
+                <div class="gap-action">影响 J3<span class="muted">·</span><button class="btn tiny" data-gap="专利族 FTO">接通专利源</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="actions">
+          <div class="sec-no">04</div>
+          <div class="sec-body">
+            <h2>下一步行动</h2>
+            <div class="action-list">
+              <div class="action">
+                <button class="action-check" aria-label="标记完成" data-action-done></button>
+                <div class="action-body">
+                  <div class="action-title">建立 orforglipron vs oral semaglutide 对比矩阵</div>
+                  <div class="action-meta"><span>竞争情报</span><span>本周五</span><span>对应 J1 / J2</span></div>
+                </div>
+              </div>
+              <div class="action">
+                <button class="action-check" aria-label="标记完成" data-action-done></button>
+                <div class="action-body">
+                  <div class="action-title">接入 CDE 登记与 NMPA 批准状态</div>
+                  <div class="action-meta"><span>数据治理</span><span>下周三</span><span>对应 J3</span></div>
+                </div>
+              </div>
+              <div class="action">
+                <button class="action-check" aria-label="标记完成" data-action-done></button>
+                <div class="action-body">
+                  <div class="action-title">为第一梯队 III 期读出设置监测</div>
+                  <div class="action-meta"><span>竞争情报</span><span>今天</span><span>对应 J2</span></div>
+                </div>
+              </div>
+              <div class="action">
+                <button class="action-check" aria-label="标记完成" data-action-done></button>
+                <div class="action-body">
+                  <div class="action-title">补肝毒性 / DDI 证据包</div>
+                  <div class="action-meta"><span>临床前 / 医学</span><span>下周一</span><span>对应 J4</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="key-evidence">
+          <div class="sec-no">05</div>
+          <div class="sec-body">
+            <h2>关键证据</h2>
+            <div class="ev-list">
+              <button class="ev-item" data-ev="1">
+                <span class="ev-num">1</span>
+                <span class="ev-main"><span class="ev-title">Oral orforglipron phase 3 trial in adults with obesity</span><span class="ev-meta"><b>CT.gov 示例登记</b><span>2026-09 主要完成</span><span>登记</span></span></span>
+                <span class="ev-kind">fact</span>
+              </button>
+              <button class="ev-item" data-ev="2">
+                <span class="ev-num">2</span>
+                <span class="ev-main"><span class="ev-title">Oral semaglutide 50 mg for weight management</span><span class="ev-meta"><b>PubMed 示例文献</b><span>2025-11</span><span>文献</span></span></span>
+                <span class="ev-kind">fact</span>
+              </button>
+              <button class="ev-item" data-ev="3">
+                <span class="ev-num">3</span>
+                <span class="ev-main"><span class="ev-title">GLP-1 receptor agonist class: gastrointestinal adverse events</span><span class="ev-meta"><b>FDA label / openFDA 示例</b><span>2025-06</span><span>公告</span></span></span>
+                <span class="ev-kind">fact</span>
+              </button>
+              <button class="ev-item" data-ev="4">
+                <span class="ev-num">4</span>
+                <span class="ev-main"><span class="ev-title">Small-molecule GLP-1R agonists: medicinal chemistry and clinical translation</span><span class="ev-meta"><b>PubMed 示例综述</b><span>2026-02</span><span>文献</span></span></span>
+                <span class="ev-kind">infer</span>
+              </button>
+              <button class="ev-item" data-ev="5">
+                <span class="ev-num">5</span>
+                <span class="ev-main"><span class="ev-title">内部访谈纪要 · 支付方视角</span><span class="ev-meta"><b>内部资料</b><span>2026-01</span><span>文档</span></span></span>
+                <span class="ev-kind">infer</span>
+              </button>
+            </div>
+            <div class="ev-more">
+              <span class="note">本页只展示 5 条关键证据；完整证据与原文见附录。</span>
+              <button class="btn tiny" data-goto="evidence">查看全部 38 条</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="memo-foot">
+          <span>本简报由引据生成，证据截止 2026-12-07 16:00。</span>
+          <span>演示数据，不构成投资或临床建议。</span>
+        </footer>
+      </article>
+
+      <aside class="rail" aria-label="简报元信息">
+        <section class="rail-block">
+          <p class="rail-label">置信度</p>
+          <div class="grade-wrap">
+            <div class="grade-big">B+</div>
+            <div class="grade-copy"><strong>中高</strong><span>可支持方向判断，不宜直接下终局结论</span></div>
+          </div>
+          <p class="grade-note">4 条判断中 2 条 B+、2 条 B；最大短板是中国注册与 III 期读出。</p>
+          <div class="bars">
+            <div class="bar-row"><span>证据数量</span><span class="bar-track"><i class="bar-fill jade" style="width:80%"></i></span><span class="bar-val">8/10</span></div>
+            <div class="bar-row"><span>独立性</span><span class="bar-track"><i class="bar-fill ochre" style="width:60%"></i></span><span class="bar-val">6/10</span></div>
+            <div class="bar-row"><span>一致性</span><span class="bar-track"><i class="bar-fill" style="width:70%"></i></span><span class="bar-val">7/10</span></div>
+            <div class="bar-row"><span>时效性</span><span class="bar-track"><i class="bar-fill jade" style="width:90%"></i></span><span class="bar-val">9/10</span></div>
+          </div>
+        </section>
+
+        <section class="rail-block">
+          <p class="rail-label">覆盖范围</p>
+          <div class="chips">
+            <span class="chip">CT.gov</span><span class="chip">PubMed</span><span class="chip">openFDA</span><span class="chip">内部资料</span>
+            <span class="chip miss">CDE / NMPA 未接入</span><span class="chip miss">专利未接入</span>
+          </div>
+          <div class="rail-kv" style="margin-top:10px">
+            <div><span>证据时间窗</span><b>2019-01 — 2026-12</b></div>
+            <div><span>最近更新</span><b>4 小时前</b></div>
+            <div><span>生成模型</span><b>qwen-max</b></div>
+            <div><span>审阅状态</span><b>草稿 · 未指派</b></div>
+          </div>
+        </section>
+
+        <section class="rail-block">
+          <p class="rail-label">审阅与分享</p>
+          <div class="rail-kv">
+            <div><span>分享权限</span><b>只读</b></div>
+            <div><span>水印</span><b>演示租户</b></div>
+            <div><span>有效期</span><b>7 天</b></div>
+          </div>
+          <div class="rail-actions">
+            <button class="btn" data-action="review">提交审阅</button>
+            <button class="btn" data-action="share">生成分享链接</button>
+          </div>
+        </section>
+
+        <section class="rail-block">
+          <p class="rail-label">这份简报不包含</p>
+          <ul class="scope-list">
+            <li>中国注册结论（CDE / NMPA 未接入）</li>
+            <li>专利 FTO 与生命周期判断</li>
+            <li>长期 CVOT 与真实世界停药率</li>
+            <li>投资建议或临床用药建议</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 视图：证据附录 ===== -->
+  <section class="view" id="view-evidence" role="tabpanel" aria-label="证据附录">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>证据附录</h2><p>共 38 条 · 本页展示 8 条示例 · 点击“查看原文”看引用片段</p></div>
+        <div class="panel-tools"><label class="search"><span aria-hidden="true">⌕</span><input id="evSearch" type="search" placeholder="搜索标题、来源、类型" aria-label="搜索证据"></label><button class="btn tiny" data-goto="brief">回到简报</button></div>
+      </div>
+      <div class="table-scroll">
+        <table class="ev-table">
+          <colgroup><col style="width:6%"><col style="width:38%"><col style="width:11%"><col style="width:16%"><col style="width:11%"><col style="width:9%"><col style="width:9%"></colgroup>
+          <thead><tr><th>角标</th><th>证据</th><th>类型</th><th>来源</th><th>日期</th><th>置信</th><th>操作</th></tr></thead>
+          <tbody id="evBody">
+            <tr data-search="orforglipron phase 3 ct.gov 登记 示例"><td class="num">1</td><td><span class="title">Oral orforglipron phase 3 trial in adults with obesity</span><span class="sub">主要完成时间：2026-09；示例登记记录</span></td><td class="mini">登记</td><td class="mini">CT.gov</td><td class="mini">2026-09</td><td class="mini">fact</td><td><button class="link-btn" data-ev="1">查看原文</button></td></tr>
+            <tr data-search="oral semaglutide 50 mg weight management pubmed 文献 示例"><td class="num">2</td><td><span class="title">Oral semaglutide 50 mg for weight management</span><span class="sub">68 周减重数据；示例文献</span></td><td class="mini">文献</td><td class="mini">PubMed</td><td class="mini">2025-11</td><td class="mini">fact</td><td><button class="link-btn" data-ev="2">查看原文</button></td></tr>
+            <tr data-search="glp-1 receptor agonist gastrointestinal adverse events fda openfda 公告 示例"><td class="num">3</td><td><span class="title">GLP-1 receptor agonist class: gastrointestinal adverse events</span><span class="sub">恶心、呕吐、腹泻等 class effect</span></td><td class="mini">公告</td><td class="mini">openFDA</td><td class="mini">2025-06</td><td class="mini">fact</td><td><button class="link-btn" data-ev="3">查看原文</button></td></tr>
+            <tr data-search="small molecule glp-1r agonists medicinal chemistry clinical translation pubmed 综述 示例"><td class="num">4</td><td><span class="title">Small-molecule GLP-1R agonists: medicinal chemistry and clinical translation</span><span class="sub">口服暴露、结构优化与临床转化</span></td><td class="mini">文献</td><td class="mini">PubMed</td><td class="mini">2026-02</td><td class="mini">infer</td><td><button class="link-btn" data-ev="4">查看原文</button></td></tr>
+            <tr data-search="内部访谈 支付方 视角 文档 示例"><td class="num">5</td><td><span class="title">内部访谈纪要 · 支付方视角</span><span class="sub">支付方关注减重非劣与依从性</span></td><td class="mini">文档</td><td class="mini">内部资料</td><td class="mini">2026-01</td><td class="mini">infer</td><td><button class="link-btn" data-ev="5">查看原文</button></td></tr>
+            <tr data-search="cde nmpa 登记 中国 示例"><td class="num">6</td><td><span class="title">中国 GLP-1 受体激动剂登记与申报进展（示例）</span><span class="sub">待接入 CDE / NMPA 后替换</span></td><td class="mini">登记</td><td class="mini">内部摘录</td><td class="mini">2026-01</td><td class="mini">spec</td><td><button class="link-btn" data-ev="6">查看原文</button></td></tr>
+            <tr data-search="专利族 fto 生命周期 示例"><td class="num">7</td><td><span class="title">GLP-1R 小分子专利族概览（示例）</span><span class="sub">专利源未接通，仅作占位</span></td><td class="mini">文档</td><td class="mini">内部摘录</td><td class="mini">2025-12</td><td class="mini">spec</td><td><button class="link-btn" data-ev="7">查看原文</button></td></tr>
+            <tr data-search="真实世界 停药率 依从性 示例"><td class="num">8</td><td><span class="title">GLP-1 真实世界依从性与停药率（示例）</span><span class="sub">待补真实世界研究</span></td><td class="mini">文献</td><td class="mini">PubMed</td><td class="mini">2024-10</td><td class="mini">infer</td><td><button class="link-btn" data-ev="8">查看原文</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="evEmpty">没有匹配的证据。换一个关键词，或清空搜索。</div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：版本差异 ===== -->
+  <section class="view" id="view-versions" role="tabpanel" aria-label="版本差异">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>版本差异</h2><p>v0.7 → v0.8 · 2026-12-07 16:00</p></div>
+        <button class="btn tiny" data-goto="brief">回到简报</button>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-col">
+          <h3>v0.8 · 当前</h3>
+          <div class="sub">4 条判断 · 4 个缺口 · 38 条证据</div>
+          <ul class="diff-list">
+            <li><b>J2 置信度上调：</b>B → <span class="up">B+</span>，新增一条 III 期登记证据。</li>
+            <li><b>J4 反证补充：</b>新增 GI 不良事件标签，class effect 判断更稳。</li>
+            <li><b>缺口未关闭：</b>中国 CDE / NMPA 仍未接入，J3 仍为 B。</li>
+            <li><b>结构变化：</b>新增“一句话给管理层”，结论摘要前置。</li>
+          </ul>
+        </div>
+        <div class="diff-col">
+          <h3>v0.7 · 上一版</h3>
+          <div class="sub">4 条判断 · 5 个缺口 · 36 条证据</div>
+          <ul class="diff-list">
+            <li><b>J2 置信度：</b>B，III 期读出时间仅来自二手摘要。</li>
+            <li><b>J4 缺少：</b>GI 不良事件的标签级证据。</li>
+            <li><b>缺口：</b>III 期读出、中国注册、专利、CVOT、真实世界。</li>
+            <li><b>结论：</b>方向一致，但对“读出前不下终局”强调不足。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+        <button class="btn" data-action="restore">恢复 v0.7 为草稿</button>
+        <button class="btn primary" data-action="keep">保留 v0.8</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 弹窗 ===== -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h3 id="modalTitle">标题</h3><button class="modal-close" data-close aria-label="关闭">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 演示数据 ===== */
+const EVIDENCE = {
+  1:{title:"Oral orforglipron phase 3 trial in adults with obesity",meta:"CT.gov 示例登记 · 2026-09 · 登记",quote:"Estimated primary completion date: 2026-09. Actual enrollment and primary endpoint definitions are demo placeholders.",source:"CT.gov 示例记录"},
+  2:{title:"Oral semaglutide 50 mg for weight management",meta:"PubMed 示例文献 · 2025-11 · 文献",quote:"Mean weight loss was 15.1% at 68 weeks in the treatment arm; gastrointestinal adverse events were the most common.",source:"PubMed 示例文献"},
+  3:{title:"GLP-1 receptor agonist class: gastrointestinal adverse events",meta:"FDA label / openFDA 示例 · 2025-06 · 公告",quote:"Nausea, vomiting, diarrhea and constipation are commonly reported across the GLP-1 receptor agonist class.",source:"openFDA 示例记录"},
+  4:{title:"Small-molecule GLP-1R agonists: medicinal chemistry and clinical translation",meta:"PubMed 示例综述 · 2026-02 · 文献",quote:"Oral bioavailability and exposure remain key determinants of clinical translation for small-molecule GLP-1R agonists.",source:"PubMed 示例综述"},
+  5:{title:"内部访谈纪要 · 支付方视角",meta:"内部资料 · 2026-01 · 文档",quote:"支付方更关注减重非劣证据与真实世界依从性；单纯“口服”本身不足以支撑溢价。",source:"内部访谈纪要（示例）"},
+  6:{title:"中国 GLP-1 受体激动剂登记与申报进展（示例）",meta:"内部摘录 · 2026-01 · 登记",quote:"CDE / NMPA 数据源尚未接入，本条目仅作为缺口占位，不作为事实结论。",source:"内部摘录（示例）"},
+  7:{title:"GLP-1R 小分子专利族概览（示例）",meta:"内部摘录 · 2025-12 · 文档",quote:"专利源尚未接通，FTO 与生命周期判断缺失；本条目仅作为缺口占位。",source:"内部摘录（示例）"},
+  8:{title:"GLP-1 真实世界依从性与停药率（示例）",meta:"PubMed 示例文献 · 2024-10 · 文献",quote:"Real-world persistence varies substantially across GLP-1 receptor agonist formulations; long-term discontinuation data remain limited.",source:"PubMed 示例文献"}
+};
+
+/* ===== 基础交互 ===== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+const toastEl = $('#toast');
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('on'), 2400);
+}
+function copyText(text, okMsg){
+  const done = ()=>toast(okMsg || '已复制');
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动选择文本'); }
+  ta.remove();
+}
+
+/* tab 切换 */
+function switchTab(name){
+  $$('.tab').forEach(t=>{
+    const on = t.dataset.tab === name;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.view').forEach(v=>v.classList.toggle('on', v.id === 'view-' + name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.goto)));
+
+/* 弹窗 */
+const modal = $('#modal'), modalTitle = $('#modalTitle'), modalBody = $('#modalBody');
+function openModal(title, html){
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const first = modal.querySelector('button,input,select');
+  if(first) setTimeout(()=>first.focus(), 30);
+}
+function closeModal(){
+  modal.hidden = true;
+  modalBody.innerHTML = '';
+  document.body.style.overflow = '';
+}
+$('[data-close]').addEventListener('click', closeModal);
+document.addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeModal(); });
+modal.addEventListener('click', e=>{ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+/* 分享弹窗 */
+function openShare(){
+  const link = 'https://demo.yinju.local/brief/glp1r-oral-v0.8?share=readonly';
+  openModal('分享简报', `
+    <p>只读分享给同事或外部合作方。正式版会记录访问审计，并支持撤回。</p>
+    <label><b>权限</b><select><option>只读</option><option>只读 + 可评论（演示）</option></select></label>
+    <label><b>水印</b><input value="演示租户 · 仅供审阅" readonly></label>
+    <label><b>有效期</b><select><option>7 天</option><option>30 天</option><option>永久（不推荐）</option></select></label>
+    <label><b>链接</b><input id="shareLink" value="${link}" readonly></label>
+    <div class="modal-actions"><button class="btn" data-close>取消</button><button class="btn primary" data-copy-link>复制链接</button></div>
+  `);
+}
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-copy-link]')){
+    const input = $('#shareLink');
+    if(input) copyText(input.value, '分享链接已复制');
+  }
+});
+
+/* 证据弹窗 */
+function openEvidence(id){
+  const ev = EVIDENCE[id];
+  if(!ev) return;
+  openModal(ev.title, `
+    <div class="meta"><span><b>来源</b>${ev.meta}</span></div>
+    <div class="quote">${ev.quote}</div>
+    <div class="meta"><span><b>原始出处</b>${ev.source}</span><span><b>证据角标</b>${id}</span></div>
+    <div class="modal-actions"><button class="btn" data-close>关闭</button><button class="btn primary" data-open-source>打开原文</button></div>
+  `);
+}
+document.addEventListener('click', e=>{
+  const evBtn = e.target.closest('[data-ev]');
+  if(evBtn){ openEvidence(evBtn.dataset.ev); }
+  if(e.target.closest('[data-open-source]')){ toast('演示稿：正式版将打开原始来源'); }
+});
+
+/* 工具栏动作 */
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-action]');
+  if(!btn) return;
+  const action = btn.dataset.action;
+  if(action === 'copy'){
+    const thesis = $('.thesis') ? $('.thesis').innerText : '';
+    const takeaway = $('.thesis-foot p') ? $('.thesis-foot p').innerText : '';
+    copyText(`结论摘要\n${thesis}\n\n${takeaway}\n\n（证据角标见简报正文）`, '已复制结论摘要');
+  }
+  if(action === 'word') toast('演示稿：正式版将导出 Word + 证据附录');
+  if(action === 'print') window.print();
+  if(action === 'share') openShare();
+  if(action === 'regen') toast('演示稿：重新生成会保留 v0.8，并生成 v0.9 草稿');
+  if(action === 'review') toast('演示稿：已提交审阅（未指派审阅人）');
+  if(action === 'back') toast('演示稿：正式版将返回项目概览');
+  if(action === 'restore') toast('演示稿：已把 v0.7 恢复为草稿，v0.8 保留');
+  if(action === 'keep') toast('已保留 v0.8 为当前版本');
+});
+
+/* 缺口补证 */
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-gap]');
+  if(btn) toast(`演示稿：将带入「${btn.dataset.gap}」去检索`);
+});
+
+/* 行动完成 */
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-action-done]');
+  if(!btn) return;
+  const row = btn.closest('.action');
+  row.classList.toggle('done');
+  toast(row.classList.contains('done') ? '已标记完成' : '已恢复为待办');
+});
+
+/* 证据搜索 */
+const evSearch = $('#evSearch');
+if(evSearch){
+  evSearch.addEventListener('input', ()=>{
+    const q = evSearch.value.trim().toLowerCase();
+    let visible = 0;
+    $$('#evBody tr').forEach(tr=>{
+      const hit = !q || (tr.dataset.search || '').toLowerCase().includes(q) || tr.innerText.toLowerCase().includes(q);
+      tr.style.display = hit ? '' : 'none';
+      if(hit) visible++;
+    });
+    $('#evEmpty').style.display = visible ? 'none' : 'block';
+  });
+}
+</script>
+</body>
+</html>

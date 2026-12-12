@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据移除按钮 · 改版对照</title>
+<style>
+:root{
+  --paper:#F7F5F0;--white:#fff;--ink:#20211F;--ink2:#55564F;--ink3:#8A8B82;
+  --verm:#9E2B25;--verm-dim:rgba(158,43,37,.07);
+  --line:#DCD8CF;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 26px}
+h1{font-size:clamp(22px,3.6vw,30px);margin:0 0 10px;line-height:1.3}
+.lede{margin:0;color:var(--ink2);max-width:40em}
+
+.cols{display:grid;grid-template-columns:1fr;gap:18px;padding-bottom:32px}
+@media(min-width:780px){.cols{grid-template-columns:1fr 1fr}}
+
+.col{background:var(--white);border:1px solid var(--line);min-width:0}
+.col-head{display:flex;align-items:baseline;gap:9px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBFAF7}
+.badge{font-size:11px;padding:2px 7px;letter-spacing:.06em;flex:none}
+.badge.old{background:#EDE9E0;color:var(--ink3)}
+.badge.new{background:var(--verm);color:#fff}
+.col-head b{font-size:14px;font-weight:600}
+.col-body{padding:18px 16px 22px}
+
+/* 模拟命题卡的一行 */
+.row{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px;min-height:26px}
+.k{flex:none;min-width:26px;font-size:9.5px;color:var(--ink3);letter-spacing:.06em;padding-top:5px}
+.vals{display:flex;flex-wrap:wrap;gap:0;align-items:center}
+
+/* ===== 旧版 ===== */
+.old-cite{
+  position:relative;display:inline-grid;place-items:center;
+  min-width:17px;height:17px;padding:0 4px;margin-right:5px;
+  border:1px solid rgba(158,43,37,.22);border-radius:999px;
+  background:var(--verm-dim);color:var(--verm);
+  font-size:9px;line-height:1;cursor:pointer;font-family:var(--sans);
+}
+.old-cite:hover{background:var(--verm);color:#fff;border-color:var(--verm)}
+.old-x{font-style:normal;margin-left:3px;font-size:9px;color:var(--ink3);opacity:0}
+.old-cite:hover .old-x{opacity:1}
+.old-cite.ref{border-color:var(--verm)}
+
+/* ===== 新版 ===== */
+.new-tag{
+  display:inline-flex;align-items:center;gap:3px;height:23px;
+  padding:0 3px 0 9px;margin:0 6px 5px 0;
+  border:1px solid rgba(158,43,37,.22);border-radius:999px;
+  background:var(--verm-dim);transition:border-color .15s,background .15s;
+}
+.new-tag.ref{border-color:var(--verm);border-style:dashed}
+.new-tag:hover{border-color:var(--verm);background:rgba(158,43,37,.1)}
+.new-num{border:0;background:transparent;padding:0;min-width:8px;font-family:var(--sans);font-size:11px;line-height:1;color:var(--verm);cursor:pointer}
+.new-num:hover{text-decoration:underline}
+.new-del{
+  display:inline-grid;place-items:center;width:17px;height:17px;padding:0;
+  border:0;border-radius:50%;background:rgba(158,43,37,.12);color:var(--verm);
+  font-family:var(--sans);font-size:12px;line-height:1;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.new-del:hover{background:var(--verm);color:#fff}
+
+.hint{margin:16px 0 0;font-size:13px;color:var(--ink3);line-height:1.65}
+.hint b{color:var(--verm)}
+
+.notes{margin-top:6px;padding:24px 0 56px;border-top:1px solid var(--line)}
+.notes h2{font-size:16px;margin:0 0 14px}
+.notes dl{margin:0;display:grid;gap:12px}
+.notes dt{font-weight:600;font-size:14px}
+.notes dd{margin:3px 0 0;color:var(--ink2);font-size:14px}
+code{background:#EFECE4;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>证据移除按钮：改前 / 改后</h1>
+    <p class="lede">同一个位置，同一条证据。左边是现在的做法，右边是改完的样子。把鼠标移到两边对比一下——差别在手感和能不能点中。</p>
+  </header>
+
+  <div class="cols">
+    <!-- 改前 -->
+    <section class="col">
+      <div class="col-head"><span class="badge old">改前</span><b>编号角标里藏一个小 ×</b></div>
+      <div class="col-body">
+        <div class="row">
+          <span class="k">支撑</span>
+          <span class="vals">
+            <button class="old-cite">7<i class="old-x">×</i></button>
+            <button class="old-cite">8<i class="old-x">×</i></button>
+            <button class="old-cite">12<i class="old-x">×</i></button>
+          </span>
+        </div>
+        <div class="row">
+          <span class="k">反证</span>
+          <span class="vals">
+            <button class="old-cite ref">2<i class="old-x">×</i></button>
+          </span>
+        </div>
+        <p class="hint">
+          要先把鼠标<b>停在角标上</b>，× 才浮现；手指一挪就消失。<br>
+          字只有 9px、点区 17px 高，还和「点开看原文」共用一个按钮，很容易点错或点空。
+        </p>
+      </div>
+    </section>
+
+    <!-- 改后 -->
+    <section class="col">
+      <div class="col-head"><span class="badge new">改后</span><b>编号 + 常显的移除键</b></div>
+      <div class="col-body">
+        <div class="row">
+          <span class="k">支撑</span>
+          <span class="vals">
+            <span class="new-tag">
+              <button class="new-num">7</button>
+              <button class="new-del" title="从这条命题移除该证据">×</button>
+            </span>
+            <span class="new-tag">
+              <button class="new-num">8</button>
+              <button class="new-del" title="从这条命题移除该证据">×</button>
+            </span>
+            <span class="new-tag">
+              <button class="new-num">12</button>
+              <button class="new-del" title="从这条命题移除该证据">×</button>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="k">反证</span>
+          <span class="vals">
+            <span class="new-tag ref">
+              <button class="new-num">2</button>
+              <button class="new-del" title="从这条命题移除该证据">×</button>
+            </span>
+          </span>
+        </div>
+        <p class="hint">
+          编号和 × 是<b>两个独立按钮</b>：点编号看原文，点 × 直接移除。<br>
+          × 一直可见，点区 17×17，悬停变朱红实底，不会点空。
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>改了什么</h2>
+    <dl>
+      <dt>常显</dt>
+      <dd>去掉了 <code>opacity: 0</code> 和只在 hover 才出现的规则。删除入口现在始终在，不用去"找"。</dd>
+
+      <dt>点得中</dt>
+      <dd>× 从 9px 灰字变成 17×17 的圆形按钮，悬停是朱红实底白字，反馈明确。胶囊整体高度 23px，比原来的 17px 更好瞄准。</dd>
+
+      <dt>不再抢同一个按钮</dt>
+      <dd>原来 × 是嵌在「查看证据」按钮里的 <code>i</code> 标签，靠 <code>stopPropagation</code> 分开行为。现在拆成两个真正的 <code>button</code>，各自有 aria-label，键盘也能单独选中。</dd>
+
+      <dt>反证保持区分</dt>
+      <dd>反证的标签仍是朱红虚线边框，和支撑的浅底实线一眼能分开。</dd>
+    </dl>
+  </section>
+</div>
+</body>
+</html>
